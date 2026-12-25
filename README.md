@@ -19,6 +19,8 @@
 
 > **Operator's playbook for running autonomous coding agents. 7 Claude Code skills bundled as a marketplace plugin: **status**, **triage**, **ops**, **inspect**, **sweep-orphans**, **clean**, **evolve**.**
 
+Install in one line: see [Install](#install).
+
 If you run an autonomous coding agent — one that takes tasks from a queue, runs them in workers, commits to branches, and reports back — you need an operator's toolbox. This is mine, generalized.
 
 ## Why
@@ -37,17 +39,33 @@ That's the full operator playbook. These 7 skills cover the day-to-day plus the 
 
 ## Install
 
+One line, in a terminal. It adds this repo as a marketplace and installs its plugin:
+
 ```bash
-claude plugin marketplace add HermeticOrmus/ormus-agent-ops
+claude plugin install ormus-agent-ops --marketplace Ormus-Solutions/ormus-agent-ops
 ```
 
-Then enable the plugin from the marketplace UI. All 7 skills become available.
-
-Or clone directly into your skills directory:
+If your Claude Code does not know `--marketplace`, use two steps:
 
 ```bash
-git clone https://github.com/HermeticOrmus/ormus-agent-ops
-# Symlink each skill into ~/.claude/skills/
+claude plugin marketplace add Ormus-Solutions/ormus-agent-ops
+claude plugin install ormus-agent-ops@ormus-agent-ops
+```
+
+Installed as a plugin, the 7 skills carry the plugin name: `/ormus-agent-ops:agent-status`, `/ormus-agent-ops:agent-triage` and so on.
+
+With the [skills CLI](https://skills.sh/docs), list the skills first, then copy them into `~/.claude/skills/`:
+
+```bash
+npx skills add Ormus-Solutions/ormus-agent-ops --list
+npx skills add Ormus-Solutions/ormus-agent-ops -g -a claude-code -y
+```
+
+Fallback, by hand: clone the repo and symlink each skill into your skills directory. This and the skills CLI give the short names (`/agent-status`).
+
+```bash
+git clone https://github.com/Ormus-Solutions/ormus-agent-ops
+mkdir -p ~/.claude/skills
 for s in agent-status agent-triage agent-ops agent-inspect agent-sweep-orphans agent-clean agent-evolve; do
   ln -sf "$(pwd)/ormus-agent-ops/skills/$s" ~/.claude/skills/$s
 done
